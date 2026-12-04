@@ -1,0 +1,56 @@
+# File locali alla radice, fuori dal perimetro del repository
+/Backup_*.zip
+/Video Milestones/
+/unity-timeline-setup.log
+/.vs/
+/.vscode/
+
+# Unity: cartelle e file rigenerati
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Bb]uild/
+**/[Bb]uilds/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/[Mm]emoryCaptures/
+**/[Rr]ecordings/
+**/.vs/
+**/.vscode/
+**/*.csproj
+**/*.sln
+**/*.slnx
+**/*.user
+**/*.userprefs
+**/*.pidb
+**/*.booproj
+**/*.svd
+**/*.pdb
+**/*.mdb
+**/*.opendb
+**/*.VC.db
+**/.vsconfig
+**/UpgradeLog.htm
+
+# Il file contiene token server Wit.ai locali e non deve essere versionato
+/MetaQuest_Setup/ProjectSettings/wit.config
+
+# Python
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+
+# Variabili d'ambiente e credenziali locali
+**/.env
+**/.env.*
+!**/.env.example
+
+# File di sistema/editor
+**/.DS_Store
+**/Thumbs.db
+**/Desktop.ini
+
