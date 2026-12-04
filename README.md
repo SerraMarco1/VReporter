@@ -1,41 +1,44 @@
 # VReporter
 
-Sistema di realtà virtuale e AI generativa per il giornalismo immersivo locale,
-sviluppato durante il tirocinio nell'ambito del progetto iStream.
+A virtual reality and generative AI system for local immersive journalism,
+developed during an internship as part of the iStream project.
 
-Il repository contiene:
+The repository contains:
 
-- `MetaQuest_Setup`: applicazione VR realizzata con Unity e Meta XR;
-- `Backend`: server FastAPI, pipeline AI e contenuti delle cassette;
-- `Progettazione`: documentazione e materiali di progetto.
+- `MetaQuest_Setup`: the VR application, built with Unity and Meta XR;
+- `Backend`: the FastAPI server, the AI pipeline and the cassette contents;
+- `Progettazione`: design documents and materials.
 
-Il sistema è stato provato eseguendo l'app dall'editor di Unity su PC Windows,
-con il visore collegato tramite Quest Link e il backend sullo stesso PC.
+The system was tested by running the app from the Unity editor on a Windows
+PC, with the headset connected through Quest Link and the backend running on
+the same PC.
 
-## Requisiti
+## Requirements
 
-- PC Windows;
-- visore Meta Quest e app per PC Meta Quest Link (Meta Horizon Link nelle
-  versioni più recenti), impostata come runtime OpenXR attivo nelle
-  impostazioni generali dell'app;
-- Unity Hub con **Unity 6000.3.8f1**;
+- Windows PC;
+- a Meta Quest headset and the Meta Quest Link PC app (Meta Horizon Link in
+  recent versions), set as the active OpenXR runtime in the app's general
+  settings;
+- Unity Hub with **Unity 6000.3.8f1**;
 - Python 3.12;
-- [Ollama](https://ollama.com), con i modelli `gemma4:e2b` e `embeddinggemma`;
-- connessione a Internet, per Edge TTS, per i comandi vocali (Wit.ai) e per
-  le fonti web.
+- [Ollama](https://ollama.com), with the `gemma4:e2b` and `embeddinggemma`
+  models;
+- an Internet connection, for Edge TTS, voice commands (Wit.ai) and web
+  sources.
 
 ## Download
 
-Il modo più semplice è scaricare `VReporter.zip` dalla sezione **Releases**
-del repository (<https://github.com/SerraMarco1/VReporter/releases/latest>)
-ed estrarlo.
+The easiest way is to download `VReporter.zip` from the repository's
+**Releases** section (<https://github.com/SerraMarco1/VReporter/releases/latest>)
+and extract it.
 
-Il pulsante **Code > Download ZIP** non va usato: in quello ZIP video, audio,
-immagini, modelli 3D e font, gestiti con Git LFS, sono sostituiti da piccoli
-file di testo e il progetto non funziona.
+Do not use the **Code > Download ZIP** button: in that ZIP, videos, audio,
+images, 3D models and fonts, which are managed with Git LFS, are replaced by
+small text files and the project does not work.
 
-In alternativa si può clonare il repository con GitHub Desktop, che installa e
-gestisce Git LFS automaticamente, oppure da terminale con Git e Git LFS:
+Alternatively, you can clone the repository with GitHub Desktop, which
+installs and manages Git LFS automatically, or from a terminal with Git and
+Git LFS:
 
 ```powershell
 git lfs install
@@ -44,7 +47,7 @@ git clone https://github.com/SerraMarco1/VReporter.git
 
 ## Backend
 
-Dalla cartella del repository:
+From the repository folder:
 
 ```powershell
 ollama pull gemma4:e2b
@@ -56,77 +59,79 @@ python -m pip install -r requirements.txt
 python server.py
 ```
 
-Il server ascolta su `0.0.0.0:5000` e va lasciato in esecuzione mentre si usa
-l'app. La prima risposta della chat può richiedere alcuni minuti, il tempo
-necessario a Ollama per caricare i modelli.
+The server listens on `0.0.0.0:5000` and must be left running while the app
+is in use. The first chat response may take a few minutes, the time Ollama
+needs to load the models.
 
 ## Unity
 
-1. In Unity Hub scegliere **Add > Add project from disk** e selezionare la
-   cartella `MetaQuest_Setup`. La prima apertura richiede vari minuti: le
-   cartelle `Library`, `Temp`, `Logs`, `obj` e `UserSettings` non sono
-   versionate e Unity le ricostruisce, scaricando anche i pacchetti Meta XR.
-2. Aprire la scena `Assets/Assets/Scenes/00_StartingScene.unity`.
-3. Collegare il visore al PC con Quest Link e premere **Play**.
+1. In Unity Hub, choose **Add > Add project from disk** and select the
+   `MetaQuest_Setup` folder. The first opening takes several minutes: the
+   `Library`, `Temp`, `Logs`, `obj` and `UserSettings` folders are not
+   versioned and Unity rebuilds them, also downloading the Meta XR packages.
+2. Open the scene `Assets/Assets/Scenes/00_StartingScene.unity`.
+3. Connect the headset to the PC with Quest Link and press **Play**.
 
-Il componente `CassetteManager` contiene l'indirizzo del backend nel campo
-`serverIP`. Il valore `127.0.0.1` funziona quando Unity e il backend sono in
-esecuzione sullo stesso PC, come con Quest Link. Per una build installata
-direttamente sul visore occorre invece l'indirizzo IPv4 LAN del PC che esegue
-il backend, e in Unity serve il modulo Android Build Support.
+The `CassetteManager` component holds the backend address in the `serverIP`
+field. The value `127.0.0.1` works when Unity and the backend run on the same
+PC, as with Quest Link. For a build installed directly on the headset, use
+the LAN IPv4 address of the PC running the backend instead; Unity also needs
+the Android Build Support module.
 
-## Contenuti
+## Contents
 
-Le cassette vengono lette da `Backend/static/fonti`, con una cartella per
-Comune, una per categoria e una cartella numerata per ogni notizia
-(per esempio `Bolognola/Ambiente e Salute/001`). Gli asset sono pubblicati
-sotto `/static`.
+Cassettes are read from `Backend/static/fonti`, with one folder per
+municipality, one per category and one numbered folder per news item
+(for example `Bolognola/Ambiente e Salute/001`). Assets are served under
+`/static`.
 
-Il repository contiene solo la struttura delle cartelle, senza notizie: ogni
-cartella di categoria contiene un file vuoto `.gitkeep`, che serve a
-conservarla nel repository, e per il server è una categoria senza notizie. Lo
-script `Backend/crea_struttura.py` aggiunge in ogni categoria la cartella vuota
-`001`, in cui inserire i file di una nuova notizia.
+The repository contains only the folder structure, with no news items: each
+category folder contains an empty `.gitkeep` file, which keeps it in the
+repository, and the server treats it as a category with no news. The script
+`Backend/crea_struttura.py` adds an empty `001` folder to each category, where
+the files of a new news item can be placed.
 
-Il server riconosce i file di una notizia dal tipo e dal nome:
+The server recognizes the files of a news item by type and name:
 
-- documenti `.txt`, `.pdf` e `.docx`: fonti del testo;
-- `.jpg`/`.png` con `360` nel nome: ambiente a 360°; con `180` o `panoram`
-  nel nome: immagine panoramica; gli altri: immagini 2D;
-- `.mp4`/`.avi`/`.mov` con `360`, `vr`, `stitched` o `3d` nel nome: video
-  immersivo; gli altri: video 2D;
-- `.glb`/`.gltf`: modelli 3D.
+- `.txt`, `.pdf` and `.docx` documents: text sources;
+- `.jpg`/`.png` with `360` in the name: 360° environment; with `180` or
+  `panoram` in the name: panoramic image; all others: 2D images;
+- `.mp4`/`.avi`/`.mov` with `360`, `vr`, `stitched` or `3d` in the name:
+  immersive video; all others: 2D videos;
+- `.glb`/`.gltf`: 3D models.
 
-All'avvio il server genera il testo e l'audio di ogni notizia nuova con Ollama
-ed Edge TTS e li salva in `Backend/static/generated_tts`; alle esecuzioni
-successive li riusa.
+At startup the server generates the text and audio of each new news item
+with Ollama and Edge TTS and saves them in `Backend/static/generated_tts`;
+later runs reuse them.
 
-Se una notizia non ha un'immagine a 360°, l'app mostra il proprio ambiente
-neutro (`MetaQuest_Setup/Assets/Assets/AmbienteNeutro360.png`).
+If a news item has no 360° image, the app shows its own neutral environment
+(`MetaQuest_Setup/Assets/Assets/AmbienteNeutro360.png`).
 
-### Materiali del progetto SNAI
+The app's interface and the generated content are in Italian.
 
-I materiali relativi ai Comuni usati durante lo sviluppo (fonti, immagini,
-video e documenti), acquisiti nell'ambito del progetto SNAI, non sono inclusi
-nel repository perché derivano da un contratto. Sono disponibili su richiesta,
-previo accordo e valutazione da parte degli autori.
+### SNAI project materials
+
+The municipality materials used during development (sources, images, videos
+and documents), acquired as part of the SNAI project, are not included in the
+repository because they derive from a contract. They are available on
+request, subject to agreement with and evaluation by the authors.
 
 ## Wit.ai
 
-Il Client Access Token usato dall'app Unity si trova nella configurazione
-Meta Voice SDK (`MetaQuest_Setup/Assets/MetaVoiceSDK_Assets.asset`) ed è
-necessario al funzionamento dei comandi vocali.
+The Client Access Token used by the Unity app is stored in the Meta Voice SDK
+configuration (`MetaQuest_Setup/Assets/MetaVoiceSDK_Assets.asset`) and is
+required for voice commands to work.
 
-La cartella `MetaQuest_Setup/ProjectSettings/WitConfigExports` contiene
-l'esportazione dell'app Wit.ai (intenti ed esempi di frasi), utile per
-ricrearla.
+The `MetaQuest_Setup/ProjectSettings/WitConfigExports` folder contains the
+export of the Wit.ai app (intents and example utterances), useful for
+recreating it.
 
-Il Server Access Token, più sensibile, non viene versionato. Per usare lo
-script di addestramento:
+The Server Access Token, which is more sensitive, is not versioned. To use the
+training script:
 
 ```powershell
 cd Backend
 Copy-Item .env.example .env
-# Inserire il token in .env
+# Put the token in .env
 python training_witai.py
 ```
