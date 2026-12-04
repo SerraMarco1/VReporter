@@ -9,6 +9,9 @@ The repository contains:
 - `Backend`: the FastAPI server, the AI pipeline and the cassette contents;
 - `Progettazione`: design documents and materials.
 
+The design documents in `Progettazione`, the code comments and the
+identifiers are in Italian.
+
 The system was tested by running the app from the Unity editor on a Windows
 PC, with the headset connected through Quest Link and the backend running on
 the same PC.

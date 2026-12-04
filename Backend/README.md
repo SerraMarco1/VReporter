@@ -1,4 +1,4 @@
-# Backend locale VR
+# Local VR backend
 
 ## Setup
 
@@ -9,31 +9,31 @@ pip install -r requirements.txt
 python server.py
 ```
 
-Il server espone:
+The server exposes:
 
-- `GET /api/cassetta/{id}` per i dati completi di una cassetta
-- `POST /api/chat/notizia` per le domande contestuali su una notizia
+- `GET /api/cassetta/{id}` for the complete data of a cassette
+- `POST /api/chat/notizia` for contextual questions about a news item
 
-All'avvio il backend scansiona `Backend/static/fonti`. Quando trova documenti
-senza cache pre-elaborata, usa Ollama per generare il testo ed Edge TTS per
-salvare l'audio in `Backend/static/generated_tts`.
+At startup the backend scans `Backend/static/fonti`. When it finds documents
+without a preprocessed cache, it uses Ollama to generate the text and Edge TTS
+to save the audio in `Backend/static/generated_tts`.
 
-Le funzioni AI richiedono Ollama con i modelli `gemma4:e2b` e
-`embeddinggemma`:
+The AI features require Ollama with the `gemma4:e2b` and `embeddinggemma`
+models:
 
 ```powershell
 ollama pull gemma4:e2b
 ollama pull embeddinggemma
 ```
 
-Con Quest Link, Unity e il backend sono sullo stesso PC e `serverIP` resta
-`127.0.0.1`. Per una build installata sul visore, in Unity imposta `serverIP`
-sull'IP LAN del PC che esegue il backend. Gli URL degli asset vengono generati
-automaticamente usando lo stesso host della richiesta.
+With Quest Link, Unity and the backend run on the same PC and `serverIP` stays
+`127.0.0.1`. For a build installed on the headset, set `serverIP` in Unity to
+the LAN IP of the PC running the backend. Asset URLs are generated
+automatically using the same host as the request.
 
-## Addestramento Wit.ai
+## Wit.ai training
 
-Copia `.env.example` in `.env`, inserisci `WIT_SERVER_TOKEN` e avvia:
+Copy `.env.example` to `.env`, enter `WIT_SERVER_TOKEN` and run:
 
 ```powershell
 python training_witai.py
